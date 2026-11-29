@@ -103,7 +103,7 @@ const About = () => {
             className="lg:col-span-3"
           >
             <p className="text-sm sm:text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-            Python Django and React Developer focused on building secure, scalable, and maintainable full-stack web applications. Experienced in developing REST APIs, responsive user interfaces, JWT authentication, payment integration, AI API integration, and background task processing using Celery and Redis. Passionate about writing clean code and applying practical engineering principles to solve real-world problems.
+            Python, Django & React Developer focused on building secure, scalable, and maintainable full-stack web applications. Experienced in developing REST APIs, responsive user interfaces, JWT authentication, payment integration, AI API integration, and background task processing using Celery and Redis. Passionate about writing clean code and applying practical engineering principles to solve real-world problems.
             </p>
             
             <div className="mt-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 p-3 sm:p-4">

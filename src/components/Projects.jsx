@@ -152,12 +152,12 @@ const Projects = () => {
               whileHover={{ y: -4 }}
               className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300"
             >
-              <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gray-100 dark:bg-gray-700">
+              <div className="relative flex aspect-[1789/768] items-center justify-center overflow-hidden bg-gray-100 dark:bg-gray-700">
                 {project.image ? (
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                     loading="lazy"
                   />
                 ) : (

@@ -44,7 +44,7 @@ const Hero = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="mt-2 lg:mt-3 text-lg sm:text-xl lg:text-2xl font-medium text-gray-700 dark:text-gray-300 text-center lg:text-left"
           >
-            Full Stack Developer | Python Django & React
+            Full Stack Developer | Python, Django & React
           </motion.h2>
 
           <motion.p
@@ -53,7 +53,7 @@ const Hero = () => {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="mt-3 lg:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-md mx-auto lg:mx-0 text-justify"
           >
-            Python Django & React developer building clean, scalable, and user-friendly web applications.
+            Python, Django & React developer building clean, scalable, and user-friendly web applications.
           </motion.p>
 
           <motion.div
@@ -137,7 +137,7 @@ const Hero = () => {
                   <FaPython className="w-5 h-5 sm:w-7 sm:h-7 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-lg font-semibold text-gray-900 dark:text-white text-center sm:text-left">Python Django React Expert</h3>
+                  <h3 className="text-sm sm:text-lg font-semibold text-gray-900 dark:text-white text-center sm:text-left">Python, Django & React Expert</h3>
                   <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left">Django • REST API</p>
                 </div>
               </div>
