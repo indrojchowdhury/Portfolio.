@@ -114,30 +114,35 @@ const Navbar = () => {
   }, [navbarHeight]);
 
   const handleHashLinkClick = (e, href, sectionId) => {
-    e.preventDefault();
-    
     const [path, hash] = href.split('#');
-    
+
     if (sectionId) {
       setActiveSection(sectionId);
     }
-    
-    if (location.pathname === path || (path === '/' && location.pathname === '/')) {
-      const element = document.getElementById(hash);
-      if (element) {
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 20;
-        
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    } else {
-      navigate(`${path}#${hash}`);
-    }
-    
+
     closeMenu();
+
+    const targetPath = path || "/";
+    if (location.pathname !== targetPath) {
+      e.preventDefault();
+      navigate(`${targetPath}#${hash}`);
+    }
+  };
+
+  const handleHomeClick = (e) => {
+    e.preventDefault();
+    closeMenu();
+
+    if (location.pathname === "/") {
+      if (location.hash) {
+        navigate("/", { replace: true });
+      }
+      setActiveSection("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    navigate("/#home");
   };
 
   // Handle hash on load
@@ -185,7 +190,7 @@ const Navbar = () => {
     }
   }, [location.pathname]);
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  const toggleMobileMenu = () => setIsMobileMenuOpen((isOpen) => !isOpen);
   const closeMenu = () => setIsMobileMenuOpen(false);
 
   const isHashLinkActive = (linkId) => {
@@ -215,11 +220,13 @@ const Navbar = () => {
           <div className="flex justify-between items-center h-14 sm:h-16">
 
             {/* Logo */}
-            <motion.div
+            <motion.a
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1, duration: 0.5 }}
-              onClick={() => navigate('/')}
+              href="/#home"
+              onClick={handleHomeClick}
+              aria-label="Go to homepage"
               className="flex items-center gap-2 cursor-pointer group"
             >
               <img
@@ -230,7 +237,7 @@ const Navbar = () => {
               <span className="text-base font-semibold text-[#2457A6] dark:text-[#75A8F5] group-hover:text-[#1D478A] dark:group-hover:text-[#9BC0FF] transition-colors duration-200">
                 Indrojit Chowdhury
               </span>
-            </motion.div>
+            </motion.a>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-1">
@@ -305,6 +312,8 @@ const Navbar = () => {
               <motion.button
                 whileTap={{ scale: 0.9 }}
                 onClick={toggleMobileMenu}
+                aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={isMobileMenuOpen}
                 className="p-2 rounded-lg bg-gray-50/80 dark:bg-gray-800/30 text-gray-700 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-700/30 transition-all duration-200"
               >
                 {isMobileMenuOpen ? (

@@ -58,16 +58,16 @@ const Contact = () => {
               label: "Location",
               value: "Available for Remote Work",
               href: null,
-              iconColor: "text-emerald-600 dark:text-emerald-400",
-              bgColor: "bg-emerald-50 dark:bg-emerald-900/20"
+              iconColor: "text-blue-600 dark:text-blue-400",
+              bgColor: "bg-blue-50 dark:bg-blue-900/20"
             },
             {
               icon: Clock,
               label: "Response Time",
               value: "Within 24 hours",
               href: null,
-              iconColor: "text-purple-600 dark:text-purple-400",
-              bgColor: "bg-purple-50 dark:bg-purple-900/20"
+              iconColor: "text-blue-600 dark:text-blue-400",
+              bgColor: "bg-blue-50 dark:bg-blue-900/20"
             }
           ].map((item, index) => (
             <motion.div
