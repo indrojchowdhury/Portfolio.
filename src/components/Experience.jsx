@@ -51,7 +51,7 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900"
+      className="py-10 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900"
     >
       <div className="max-w-5xl mx-auto">
         
@@ -61,15 +61,12 @@ const Experience = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-10 md:mb-12"
+          className="text-center mb-8 md:mb-10"
         >
-          <span className="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-            CAREER
-          </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">
-            Work <span className="text-blue-600 dark:text-blue-400">Experience</span>
+            Work <span className="text-[#2457A6] dark:text-[#75A8F5]">Experience</span>
           </h2>
-          <div className="w-16 h-1 bg-blue-600 dark:bg-blue-400 rounded-full mx-auto mt-3"></div>
+          <div className="w-16 h-1 bg-[#2457A6] dark:bg-[#75A8F5] rounded-full mx-auto mt-3"></div>
           <p className="mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-justify">
             Professional journey building production-ready applications with modern technologies
           </p>
@@ -78,7 +75,7 @@ const Experience = () => {
         {/* Timeline */}
         <div className="relative">
           {/* Timeline line - hidden on mobile */}
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-blue-200 dark:bg-blue-800 hidden sm:block"></div>
+          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-[#2457A6]/30 dark:bg-[#75A8F5]/30 hidden sm:block"></div>
 
           {experiences.map((exp, index) => (
             <motion.div
@@ -91,8 +88,8 @@ const Experience = () => {
             >
               {/* Timeline dot - hidden on mobile */}
               <div className="absolute left-0 top-0 hidden sm:flex items-center justify-center">
-                <div className="w-12 h-12 rounded-full bg-white dark:bg-gray-800 border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center shadow-sm">
-                  <BriefcaseIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <div className="w-12 h-12 rounded-full bg-white dark:bg-gray-800 border-2 border-[#2457A6] dark:border-[#75A8F5] flex items-center justify-center shadow-sm">
+                  <BriefcaseIcon className="w-5 h-5 text-[#2457A6] dark:text-[#75A8F5]" />
                 </div>
               </div>
 
@@ -101,10 +98,10 @@ const Experience = () => {
                 
                 {/* Mobile header with icon */}
                 <div className="flex sm:hidden items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
-                    <BriefcaseIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <div className="w-10 h-10 rounded-full bg-[#2457A6]/10 dark:bg-[#75A8F5]/15 flex items-center justify-center shrink-0">
+                    <BriefcaseIcon className="w-5 h-5 text-[#2457A6] dark:text-[#75A8F5]" />
                   </div>
-                  <div className="flex-1 h-0.5 bg-blue-200 dark:bg-blue-800"></div>
+                  <div className="flex-1 h-0.5 bg-[#2457A6]/30 dark:bg-[#75A8F5]/30"></div>
                 </div>
 
                 {/* Header */}
@@ -118,7 +115,7 @@ const Experience = () => {
                         {exp.company}
                       </span>
                       <span className="w-1 h-1 rounded-full bg-gray-400 dark:bg-gray-600 hidden xs:inline"></span>
-                      <span className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full font-medium">
+                      <span className="text-xs px-2 py-0.5 bg-[#2457A6]/10 dark:bg-[#75A8F5]/15 text-[#2457A6] dark:text-[#9BC0FF] rounded-full font-medium">
                         {exp.type}
                       </span>
                     </div>
@@ -150,7 +147,7 @@ const Experience = () => {
                         viewport={{ once: true }}
                         className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300"
                       >
-                        <span className="text-blue-500 dark:text-blue-400 mt-0.5 shrink-0">▹</span>
+                        <span className="text-[#2457A6] dark:text-[#75A8F5] mt-0.5 shrink-0">▹</span>
                         <span className="flex-1 text-justify">{item}</span>
                       </motion.li>
                     ))}
@@ -166,7 +163,7 @@ const Experience = () => {
                     {exp.tech.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-0.5 text-xs font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full border border-blue-100 dark:border-blue-800"
+                        className="px-2.5 py-0.5 text-xs font-medium bg-[#2457A6]/10 dark:bg-[#75A8F5]/15 text-[#2457A6] dark:text-[#9BC0FF] rounded-full border border-[#2457A6]/20 dark:border-[#75A8F5]/30"
                       >
                         {tech}
                       </span>

@@ -17,7 +17,7 @@ const Footer = () => {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
-      className="relative py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700"
+      className="relative py-6 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700"
     >
       {/* Scroll to top button */}
       <motion.button
@@ -96,7 +96,7 @@ const Footer = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.4 }}
           viewport={{ once: true }}
-          className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700"
+          className="mt-5 pt-5 border-t border-gray-200 dark:border-gray-700"
         >
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500 dark:text-gray-500">
             <div className="flex items-center gap-1.5 flex-wrap justify-center">
@@ -120,17 +120,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Tech stack tags */}
-          <div className="flex flex-wrap justify-center gap-1.5 mt-3">
-            {["Python", "Django", "React", "Docker", "MySQL"].map((tech) => (
-              <span
-                key={tech}
-                className="px-2 py-0.5 text-[10px] font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full border border-blue-100 dark:border-blue-800"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
         </motion.div>
       </div>
     </motion.footer>

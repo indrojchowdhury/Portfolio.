@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Github, Server, BookOpen, ShoppingBag } from "lucide-react";
 import flipBoxScreenshot from "../assets/images/Screenshot_10.png";
 import atsAnalyzerImage from "../assets/images/ats-analyzer.png";
@@ -112,10 +113,15 @@ const openExternal = (url) => {
 };
 
 const Projects = () => {
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const visibleProjects = showAllProjects
+    ? projects
+    : projects.filter((project) => project.id !== 4).slice(0, 4);
+
   return (
     <section
       id="projects"
-      className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900"
+      className="py-10 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900"
     >
       <div className="max-w-6xl mx-auto">
 
@@ -125,15 +131,12 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-10 md:mb-12"
+          className="text-center mb-8 md:mb-10"
         >
-          <span className="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-            PORTFOLIO
-          </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">
-            Featured <span className="text-blue-600 dark:text-blue-400">Projects</span>
+            Featured <span className="text-[#2457A6] dark:text-[#75A8F5]">Projects</span>
           </h2>
-          <div className="w-16 h-1 bg-blue-600 dark:bg-blue-400 rounded-full mx-auto mt-3"></div>
+          <div className="w-16 h-1 bg-[#2457A6] dark:bg-[#75A8F5] rounded-full mx-auto mt-3"></div>
           <p className="mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Production-grade full stack applications showcasing secure backend architecture,
             modern frontend design, and scalable system solutions
@@ -141,8 +144,8 @@ const Projects = () => {
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-          {projects.map((project, i) => (
+        <div id="projects-grid" className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+          {visibleProjects.map((project, i) => (
             <motion.div
               key={project.id || project.title}
               initial={{ opacity: 0, y: 20 }}
@@ -161,8 +164,8 @@ const Projects = () => {
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-blue-50 dark:bg-gray-700">
-                    <ShoppingBag className="h-10 w-10 text-blue-600 dark:text-blue-400" />
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#2457A6]/10 dark:bg-gray-700">
+                    <ShoppingBag className="h-10 w-10 text-[#2457A6] dark:text-[#75A8F5]" />
                     <span className="text-sm font-medium text-gray-600 dark:text-gray-300">
                       {project.title}
                     </span>
@@ -199,7 +202,7 @@ const Projects = () => {
 
                       return (
                         <li key={idx} className="flex items-start gap-2 text-xs text-gray-700 dark:text-gray-300">
-                          <span className="text-blue-500 dark:text-blue-400 mt-0.5">▹</span>
+                          <span className="text-[#2457A6] dark:text-[#75A8F5] mt-0.5">▹</span>
                           <span className="flex-1 text-justify">
                             {featureTitle && <strong className="font-semibold">{featureTitle}: </strong>}
                             {featureDescription}
@@ -216,7 +219,7 @@ const Projects = () => {
                     {project.tech.split(', ').slice(0, 4).map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 text-xs font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full"
+                        className="px-2 py-0.5 text-xs font-medium bg-[#2457A6]/10 dark:bg-[#75A8F5]/15 text-[#2457A6] dark:text-[#9BC0FF] rounded-full"
                       >
                         {tech}
                       </span>
@@ -248,7 +251,7 @@ const Projects = () => {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => openExternal(project.live)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm"
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#2457A6] text-white hover:bg-[#1D478A] transition shadow-sm"
                     >
                       Live
                     </motion.button>
@@ -271,7 +274,7 @@ const Projects = () => {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => openExternal(project.swagger)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-blue-300 dark:border-blue-700 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition"
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#2457A6]/40 dark:border-[#75A8F5]/40 text-[#2457A6] dark:text-[#75A8F5] hover:bg-[#2457A6]/10 dark:hover:bg-[#75A8F5]/15 transition"
                     >
                       <BookOpen size={14} />
                       Docs
@@ -283,24 +286,33 @@ const Projects = () => {
           ))}
         </div>
 
-        {/* View All Link */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-10 text-center"
-        >
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors group"
+        {projects.length > 4 && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.4 }}
+            viewport={{ once: true }}
+            className="mt-10 text-center"
           >
-            View All Projects
-            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </a>
-        </motion.div>
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((isShowingAll) => !isShowingAll)}
+              aria-expanded={showAllProjects}
+              aria-controls="projects-grid"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#2457A6] dark:text-[#75A8F5] hover:text-[#1D478A] dark:hover:text-[#9BC0FF] transition-colors group"
+            >
+              {showAllProjects ? "Show Fewer Projects" : "View All Projects"}
+              <svg
+                className={`w-4 h-4 group-hover:translate-x-1 transition-transform ${showAllProjects ? "-rotate-90" : ""}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </motion.div>
+        )}
       </div>
     </section>
   );

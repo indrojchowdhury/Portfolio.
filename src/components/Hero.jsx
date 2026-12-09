@@ -1,15 +1,25 @@
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaEnvelope, FaReact, FaPython } from "react-icons/fa";
-import { SiDocker, SiDjango, SiMysql } from "react-icons/si";
+import { FaGithub, FaLinkedin, FaEnvelope, FaReact } from "react-icons/fa";
+import { SiDjango, SiGit, SiJavascript, SiPostgresql } from "react-icons/si";
 import { CodeBracketIcon } from "@heroicons/react/24/outline";
+import pythonLogo from "../assets/images/python-logo.png";
+
+const techCards = [
+  { name: "Python", description: "Backend Programming", image: pythonLogo, background: "bg-white" },
+  { name: "Django", description: "Backend APIs", icon: SiDjango, color: "text-white", background: "bg-[#092f24]" },
+  { name: "JavaScript", description: "Programming Language", icon: SiJavascript, color: "text-yellow-500", background: "bg-yellow-50 dark:bg-yellow-900/20" },
+  { name: "React", description: "Frontend Development", icon: FaReact, color: "text-cyan-600 dark:text-cyan-400", background: "bg-cyan-50 dark:bg-cyan-900/20" },
+  { name: "PostgreSQL", description: "Database", icon: SiPostgresql, color: "text-blue-700 dark:text-blue-400", background: "bg-blue-50 dark:bg-blue-900/20" },
+  { name: "Git & GitHub", description: "Version Control", icon: SiGit, color: "text-orange-600 dark:text-orange-400", background: "bg-orange-50 dark:bg-orange-900/20" },
+];
 
 const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-900 px-4 sm:px-6 lg:px-8 relative py-8 sm:py-0"
+      className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-900 px-4 sm:px-6 lg:px-8 relative py-6 sm:py-0"
     >
-      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-8 lg:gap-16 items-center py-8 sm:py-12 lg:py-16">
+      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-8 lg:gap-16 items-center py-6 sm:py-8 lg:py-12">
         
         {/* Left Column - Main Content - Now order-1 for mobile (appears first) */}
         <div className="order-1 lg:order-1">
@@ -33,7 +43,7 @@ const Hero = () => {
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight text-center lg:text-left"
           >
             Hi, I'm{" "}
-            <span className="text-blue-600 dark:text-blue-400 block sm:inline">
+            <span className="text-[#2457A6] dark:text-[#75A8F5] block sm:inline">
               Indrojit Chowdhury
             </span>
           </motion.h1>
@@ -53,7 +63,7 @@ const Hero = () => {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="mt-3 lg:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-md mx-auto lg:mx-0 text-justify"
           >
-            Python, Django & React developer building clean, scalable, and user-friendly web applications.
+            Building clean, scalable, and user-friendly web applications.
           </motion.p>
 
           <motion.div
@@ -64,7 +74,7 @@ const Hero = () => {
           >
             <a
               href="#projects"
-              className="inline-flex items-center justify-center px-6 py-2.5 lg:py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-all duration-300 shadow-sm hover:shadow-md w-full sm:w-auto"
+              className="inline-flex items-center justify-center px-6 py-2.5 lg:py-3 bg-[#2457A6] text-white font-medium rounded-lg hover:bg-[#1D478A] transition-all duration-300 shadow-sm hover:shadow-md w-full sm:w-auto"
             >
               Explore My Work
               <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -123,85 +133,30 @@ const Hero = () => {
           transition={{ duration: 0.5 }}
           className="order-2 lg:order-2 mt-2 lg:mt-4"
         >
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            {/* Main Tech Card - Python Django */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.4 }}
-              whileHover={{ y: -6 }}
-              className="col-span-2 bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-800/50 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300"
-            >
-              <div className="flex items-center gap-3 sm:gap-4 justify-center sm:justify-start">
-                <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
-                  <FaPython className="w-5 h-5 sm:w-7 sm:h-7 text-blue-600 dark:text-blue-400" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-lg font-semibold text-gray-900 dark:text-white text-center sm:text-left">Python, Django & React Expert</h3>
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left">Django • REST API</p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* React Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.4 }}
-              whileHover={{ y: -6 }}
-              className="bg-white dark:bg-gray-800 rounded-xl p-3 sm:p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 text-center sm:text-left"
-            >
-              <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg bg-cyan-50 dark:bg-cyan-900/20 flex items-center justify-center mb-2 sm:mb-3 mx-auto sm:mx-0">
-                <FaReact className="w-4 h-4 sm:w-6 sm:h-6 text-cyan-600 dark:text-cyan-400" />
-              </div>
-              <h4 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white">React</h4>
-              <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 mt-0.5 sm:mt-1">Frontend Development</p>
-            </motion.div>
-
-            {/* Docker Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.4 }}
-              whileHover={{ y: -6 }}
-              className="bg-white dark:bg-gray-800 rounded-xl p-3 sm:p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 text-center sm:text-left"
-            >
-              <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center mb-2 sm:mb-3 mx-auto sm:mx-0">
-                  <SiDocker className="w-4 h-4 sm:w-6 sm:h-6 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <h4 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white">Docker</h4>
-              <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 mt-0.5 sm:mt-1">Deployment</p>
-            </motion.div>
-
-            {/* MySQL Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.4 }}
-              whileHover={{ y: -6 }}
-              className="bg-white dark:bg-gray-800 rounded-xl p-3 sm:p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 text-center sm:text-left"
-            >
-              <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center mb-2 sm:mb-3 mx-auto sm:mx-0">
-                <SiMysql className="w-4 h-4 sm:w-6 sm:h-6 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h4 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white">MySQL</h4>
-              <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 mt-0.5 sm:mt-1">Database</p>
-            </motion.div>
-
-            {/* Django Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.4 }}
-              whileHover={{ y: -6 }}
-              className="bg-white dark:bg-gray-800 rounded-xl p-3 sm:p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 text-center sm:text-left"
-            >
-              <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg bg-[#092f24] flex items-center justify-center mb-2 sm:mb-3 mx-auto sm:mx-0">
-                <SiDjango size={24} className="text-white" aria-hidden="true" />
-              </div>
-              <h4 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white">Django</h4>
-              <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 mt-0.5 sm:mt-1">Backend APIs</p>
-            </motion.div>
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            {techCards.map((tech, index) => {
+              const Icon = tech.icon;
+              return (
+                <motion.div
+                  key={tech.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 + index * 0.05, duration: 0.4 }}
+                  whileHover={{ y: -3 }}
+                  className="bg-white dark:bg-gray-800 rounded-xl p-2.5 sm:p-3 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300"
+                >
+                  <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg ${tech.background} flex items-center justify-center mb-1.5 sm:mb-2`}>
+                    {tech.image ? (
+                      <img src={tech.image} alt="" className="w-full h-full rounded-lg object-contain" />
+                    ) : (
+                      <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${tech.color}`} aria-hidden="true" />
+                    )}
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white">{tech.name}</h4>
+                  <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-tight">{tech.description}</p>
+                </motion.div>
+              );
+            })}
 
             {/* Tech Stack Tag */}
             <motion.div
@@ -213,7 +168,7 @@ const Hero = () => {
               <CodeBracketIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600 dark:text-gray-400" />
               <span className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400">Full Stack Development</span>
               <span className="w-px h-3 sm:h-4 bg-gray-300 dark:bg-gray-600"></span>
-              <span className="text-[10px] sm:text-xs font-medium text-gray-700 dark:text-gray-300">5+ Projects</span>
+              <span className="text-[10px] sm:text-xs font-medium text-gray-700 dark:text-gray-300">20+ Projects</span>
             </motion.div>
           </div>
         </motion.div>

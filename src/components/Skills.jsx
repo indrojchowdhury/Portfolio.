@@ -14,7 +14,7 @@ const skillGroups = [
   {
     title: "Frontend",
     icon: CodeBracketIcon,
-    skills: ["React", "JavaScript", "Tailwind CSS", "React Router", "Context API"],
+    skills: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS", "React Router", "Context API"],
     bgColor: "bg-blue-50 dark:bg-blue-900/20",
     iconColor: "text-blue-600 dark:text-blue-400",
     borderColor: "border-blue-200 dark:border-blue-800"
@@ -22,7 +22,7 @@ const skillGroups = [
   {
     title: "Backend",
     icon: ServerIcon,
-    skills: ["Python", "Django", "REST APIs", "JWT Authentication", "API Design", "Celery", "Redis"],
+    skills: ["Python", "Django", "Django REST Framework", "Node.js", "Express.js", "REST API Development", "API Design", "Celery", "Redis"],
     bgColor: "bg-emerald-50 dark:bg-emerald-900/20",
     iconColor: "text-emerald-600 dark:text-emerald-400",
     borderColor: "border-emerald-200 dark:border-emerald-800"
@@ -30,32 +30,43 @@ const skillGroups = [
   {
     title: "Database",
     icon: CircleStackIcon,
-    skills: ["MySQL", "PostgreSQL", "Django ORM", "Query Optimization"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Django ORM", "Query Optimization"],
     bgColor: "bg-amber-50 dark:bg-amber-900/20",
     iconColor: "text-amber-600 dark:text-amber-400",
     borderColor: "border-amber-200 dark:border-amber-800"
   },
   {
-    title: "Security & Auth",
+    title: "Security & Authentication",
     icon: ShieldCheckIcon,
-    skills: ["JWT Authentication", "Email Verification", "Password Reset", "Role-Based Access Control"],
+    skills: ["JWT Authentication", "Role-Based Access Control (RBAC)", "Email Verification", "Password Reset", "API Throttling"],
     bgColor: "bg-purple-50 dark:bg-purple-900/20",
     iconColor: "text-purple-600 dark:text-purple-400",
     borderColor: "border-purple-200 dark:border-purple-800"
   },
   {
+    title: "API & Integration",
+    icon: SparklesIcon,
+    skills: ["Payment Integration (SSLCommerz)", "AI Integration (Google Gemini API)", "API Pagination & Filtering", "PDF Processing", "Image Processing"],
+    bgColor: "bg-cyan-50 dark:bg-cyan-900/20",
+    iconColor: "text-cyan-600 dark:text-cyan-400",
+    borderColor: "border-cyan-200 dark:border-cyan-800"
+  },
+  {
     title: "Tools & DevOps",
     icon: WrenchScrewdriverIcon,
-    skills: ["Docker", "Git", "GitHub", "Postman", "Environment Variables"],
+    skills: ["Git", "GitHub", "Postman", "Docker", "Vercel", "Render"],
     bgColor: "bg-gray-50 dark:bg-gray-800/50",
     iconColor: "text-gray-600 dark:text-gray-400",
     borderColor: "border-gray-200 dark:border-gray-700"
   },
-];
-
-const techTags = [
-  "Python", "Django", "React", "Docker", "MySQL", "PostgreSQL",
-  "REST APIs", "Tailwind CSS", "Git"
+  {
+    title: "Core Concepts & Workflow",
+    icon: CodeBracketIcon,
+    skills: ["Object-Oriented Programming (OOP)", "Data Structures & Algorithms (DSA)", "AI-Assisted Development"],
+    bgColor: "bg-rose-50 dark:bg-rose-900/20",
+    iconColor: "text-rose-600 dark:text-rose-400",
+    borderColor: "border-rose-200 dark:border-rose-800"
+  },
 ];
 
 const Skills = () => {
@@ -64,7 +75,7 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900"
+      className="py-10 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900"
     >
       <div className="max-w-6xl mx-auto">
         
@@ -74,22 +85,22 @@ const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-10 md:mb-12"
+          className="text-center mb-8 md:mb-10"
         >
-          <span className="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+          <span className="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider text-[#2457A6] dark:text-[#75A8F5] bg-[#2457A6]/10 dark:bg-[#75A8F5]/15 rounded-full">
             MY SKILLS
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">
-            Tech <span className="text-blue-600 dark:text-blue-400">Stack</span>
+            Tech <span className="text-[#2457A6] dark:text-[#75A8F5]">Stack</span>
           </h2>
-          <div className="w-16 h-1 bg-blue-600 dark:bg-blue-400 rounded-full mx-auto mt-3"></div>
+          <div className="w-16 h-1 bg-[#2457A6] dark:bg-[#75A8F5] rounded-full mx-auto mt-3"></div>
           <p className="mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Technologies and tools I work with to build modern web applications
           </p>
         </motion.div>
 
         {/* Tab Navigation */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8 md:mb-10">
+        <div className="flex flex-wrap justify-center gap-2 mb-6 md:mb-8">
           {skillGroups.map((group, index) => {
             const IconComponent = group.icon;
             return (
@@ -102,7 +113,7 @@ const Skills = () => {
                 onClick={() => setActiveTab(index)}
                 className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 flex items-center gap-1.5 sm:gap-2 ${
                   activeTab === index
-                    ? `bg-blue-600 dark:bg-blue-500 text-white shadow-sm`
+                    ? `bg-[#2457A6] text-white shadow-sm`
                     : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                 }`}
               >
@@ -119,7 +130,7 @@ const Skills = () => {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="mb-8"
+          className="mb-6"
         >
           <div className="grid md:grid-cols-3 gap-6">
             {/* Main Skills List */}
@@ -149,7 +160,7 @@ const Skills = () => {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.05, duration: 0.3 }}
-                      className="flex items-center gap-2.5 p-3 rounded-lg bg-gray-50 dark:bg-gray-700/30 border border-gray-100 dark:border-gray-700 hover:border-blue-200 dark:hover:border-blue-700 transition-colors duration-200"
+                      className="flex items-center gap-2.5 p-3 rounded-lg bg-gray-50 dark:bg-gray-700/30 border border-gray-100 dark:border-gray-700 hover:border-[#2457A6] dark:hover:border-[#75A8F5] transition-colors duration-200"
                     >
                       <CheckCircleIcon className={`w-4 h-4 ${skillGroups[activeTab].iconColor} shrink-0`} />
                       <span className="text-sm text-gray-700 dark:text-gray-300">{skill}</span>
@@ -177,7 +188,7 @@ const Skills = () => {
                         </div>
                         <span className="text-sm text-gray-700 dark:text-gray-300">{group.title}</span>
                       </div>
-                      <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                      <span className="text-xs font-medium text-[#2457A6] dark:text-[#75A8F5]">
                         {group.skills.length} skills
                       </span>
                     </div>
@@ -189,32 +200,6 @@ const Skills = () => {
           </div>
         </motion.div>
 
-        {/* Tech Tags */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <h4 className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
-            Technologies I Work With
-          </h4>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            {techTags.map((tech, index) => (
-              <motion.span
-                key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.05, duration: 0.3 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -2 }}
-                className="px-4 py-2 text-xs sm:text-sm font-medium bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300"
-              >
-                {tech}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
