@@ -137,9 +137,9 @@ const About = () => {
                 transition={{ delay: index * 0.08, duration: 0.4 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -4 }}
-                className="bg-emerald-50 dark:bg-emerald-900/30 rounded-xl p-4 text-center border border-emerald-200 dark:border-emerald-800 shadow-sm hover:shadow-md transition-all duration-300"
+                className="bg-[#E3ECF8] dark:bg-[#1D3558] rounded-xl p-4 text-center border border-[#C7D8EE] dark:border-[#36547D] shadow-sm hover:shadow-md transition-all duration-300"
               >
-                <stat.icon className="w-5 h-5 text-emerald-600 dark:text-emerald-400 mx-auto mb-2" />
+                <stat.icon className="w-5 h-5 text-[#2457A6] dark:text-[#75A8F5] mx-auto mb-2" />
                 <div className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{stat.number}</div>
                 <div className="text-xs text-gray-500 dark:text-gray-400">{stat.label}</div>
               </motion.div>
