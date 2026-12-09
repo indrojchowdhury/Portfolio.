@@ -61,7 +61,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
-            className="mt-3 lg:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-md mx-auto lg:mx-0 text-justify"
+            className="mt-3 lg:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-[20rem] sm:max-w-md mx-auto lg:mx-0 text-left lg:text-justify"
           >
             Building clean, scalable, and user-friendly web applications.
           </motion.p>
