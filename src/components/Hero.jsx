@@ -52,7 +52,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="mt-2 lg:mt-3 text-lg sm:text-xl lg:text-2xl font-medium text-gray-700 dark:text-gray-300 text-center lg:text-left"
+            className="mt-2 lg:mt-3 max-w-[22rem] mx-auto sm:max-w-none lg:mx-0 text-[clamp(0.875rem,4.1vw,1rem)] sm:text-xl lg:text-2xl font-medium text-gray-700 dark:text-gray-300 text-left sm:text-center lg:text-left"
           >
             Full Stack Developer | Python, Django & React
           </motion.h2>
@@ -61,7 +61,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
-            className="mt-3 lg:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-[20rem] sm:max-w-md mx-auto lg:mx-0 text-left lg:text-justify"
+            className="mt-3 lg:mt-4 text-[clamp(0.6875rem,3.1vw,0.75rem)] sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-[22rem] sm:max-w-md mx-auto lg:mx-0 text-left sm:text-center lg:text-justify whitespace-nowrap sm:whitespace-normal"
           >
             Building clean, scalable, and user-friendly web applications.
           </motion.p>
@@ -168,7 +168,7 @@ const Hero = () => {
               <CodeBracketIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600 dark:text-gray-400" />
               <span className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400">Full Stack Development</span>
               <span className="w-px h-3 sm:h-4 bg-gray-300 dark:bg-gray-600"></span>
-              <span className="text-[10px] sm:text-xs font-medium text-gray-700 dark:text-gray-300">20+ Projects</span>
+              <span className="text-[10px] sm:text-xs font-medium text-gray-700 dark:text-gray-300">7+ Projects</span>
             </motion.div>
           </div>
         </motion.div>

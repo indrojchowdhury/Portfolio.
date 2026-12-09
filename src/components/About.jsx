@@ -37,7 +37,7 @@ const highlights = [
 
 const stats = [
   { number: "1+", label: "Years of Learning", icon: UserGroupIcon },
-  { number: "20+", label: "Projects Completed", icon: CodeBracketIcon },
+  { number: "7+", label: "Projects Completed", icon: CodeBracketIcon },
   { number: "10+", label: "Technologies", icon: SparklesIcon },
   { number: "100%", label: "Commitment", icon: ShieldCheckIcon },
 ];
