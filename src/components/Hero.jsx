@@ -42,7 +42,7 @@ const Hero = () => {
             transition={{ delay: 0.1, duration: 0.5 }}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight text-center lg:text-left"
           >
-            Hi, I'm{" "}
+            I'm{" "}
             <span className="text-[#2457A6] dark:text-[#75A8F5] block sm:inline">
               Indrojit Chowdhury
             </span>
